@@ -1,0 +1,301 @@
+{
+  "schema": 2,
+  "application": "JJP H3 - MiniMax H3 production plan (native / pi-H3 / Plato's Key / ControlNet Union)",
+  "profiles": {
+    "core": "ComfyUI-native H3: Ref2VA + FL2VA, Union v1 patch, native Qwen encoder, both VAEs, turbo LoRAs.",
+    "pose": "SDPose whole-body extractor + RT-DETR detector (Pose Control).",
+    "union2": "Fun ControlNet Union 2.0 patch (eight conditions, post-norm inpaint).",
+    "speed": "pi-H3 1.5 2-step and 4-step DWD adapters for the audition path.",
+    "encoder": "Plato's Key: Qwen 3.5 9B int8 donor + the pre-calibrated PK vision key + ridge key.",
+    "camera": "JJP camera/orbit LoRAs and the PDMD four-step adapter."
+  },
+  "assets": [
+    {
+      "name": "camera_motion_h3_lora_v1_3000_pruned.safetensors",
+      "file": "loras/camera_motion_h3_lora_v1_3000_pruned.safetensors",
+      "bytes": 155109680,
+      "sha256": "9d7d98d7377f56efed3aa7d507f767936112d208906f49908ec9a8ae912be88b",
+      "source": "https://huggingface.co/Jojocodex/minimax-h3-Camera-Motion-lora/resolve/fac88d6196ca84f3cee014ec79c71dc73572ab0a/camera_motion_h3_lora_v1_3000_pruned.safetensors",
+      "repo": "Jojocodex/minimax-h3-Camera-Motion-lora",
+      "revision": "fac88d6196ca84f3cee014ec79c71dc73572ab0a",
+      "path_in_repo": "camera_motion_h3_lora_v1_3000_pruned.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "camera"
+      ],
+      "note": "Camera-motion LoRA (Blockout camera path)."
+    },
+    {
+      "name": "lora_model_0.safetensors",
+      "file": "loras/lora_model_0.safetensors",
+      "bytes": 1383680592,
+      "sha256": "ed0dfe587a3c0ab35e44b55c3ef6346c101cc083bb6e97b2d2c774f34dd901cd",
+      "source": "https://huggingface.co/pdmd2026/pdmd_4NFE_lora/resolve/9913253b4cee1702671c38637bf3941e1de489f5/lora_model_0.safetensors",
+      "repo": "pdmd2026/pdmd_4NFE_lora",
+      "revision": "9913253b4cee1702671c38637bf3941e1de489f5",
+      "path_in_repo": "lora_model_0.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "camera"
+      ],
+      "note": "PDMD four-step adapter (the AIQuest camera baseline)."
+    },
+    {
+      "name": "minimax_h3_flf2v_lora_v1.safetensors",
+      "file": "loras/minimax_h3_flf2v_lora_v1.safetensors",
+      "bytes": 155111424,
+      "sha256": "14f13e3effaf3e729fdc0c97680344aa63f473be0c55963f963d718b3db2a4d4",
+      "source": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA/resolve/5ddbc2dbbe95edbbdaf5017c3e934b1d01791697/minimax_h3_flf2v_lora_v1.safetensors",
+      "repo": "pablodawson/MiniMax-H3-360-Orbit-LoRA",
+      "revision": "5ddbc2dbbe95edbbdaf5017c3e934b1d01791697",
+      "path_in_repo": "minimax_h3_flf2v_lora_v1.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "camera"
+      ],
+      "note": "360 orbit LoRA."
+    },
+    {
+      "name": "minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "file": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "bytes": 20970379616,
+      "sha256": "e889202c41dafb67b10d67b97f0d8541508036a6090af23425a5c2615d03c47a",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "diffusion_models/minimax_h3_fl2va_pruned_int8_convrot.safetensors",
+      "comfy_folder": "diffusion_models",
+      "profiles": [
+        "core",
+        "speed"
+      ],
+      "note": "FL2VA transformer: first + last frame (camera and pose shots)."
+    },
+    {
+      "name": "minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "file": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "bytes": 20970379616,
+      "sha256": "9255f52b6677845ad238f20dfaafa94727053694127ab7f255c048f0f9365779",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "diffusion_models/minimax_h3_ref2va_pruned_int8_convrot.safetensors",
+      "comfy_folder": "diffusion_models",
+      "profiles": [
+        "core"
+      ],
+      "note": "Ref2VA transformer: text + reference image/video/audio (identity control)."
+    },
+    {
+      "name": "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "file": "loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "bytes": 1956192992,
+      "sha256": "c396a9a06f58399e9df9754b18299818d84a2ddd371724ba48fe4a41221437dc",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "loras/minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "core",
+        "camera"
+      ],
+      "note": "Lightning LoRA: 4-step turbo for FL2VA at 768p."
+    },
+    {
+      "name": "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "file": "loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "bytes": 1956193000,
+      "sha256": "5b9ab5ade15d0775676d01a907268a69a1468dc6033b3b0d3ded5502f3ebb84c",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "loras/minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "core"
+      ],
+      "note": "Lightning LoRA: 4-step turbo for Ref2VA."
+    },
+    {
+      "name": "minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "file": "model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "bytes": 2296635360,
+      "sha256": "9c645c0a308c8af361efd43b409710f6f8fec0db297c29503e141a84991fed0c",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "model_patches/minimax_h3_fun_controlnet_union_pruned_int8_convrot.safetensors",
+      "comfy_folder": "model_patches",
+      "profiles": [
+        "core"
+      ],
+      "note": "Fun ControlNet Union v1: Canny / Depth / HED / MLSD / Pose + inpaint."
+    },
+    {
+      "name": "qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "file": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "bytes": 15687142551,
+      "sha256": "35a88d51044231fe332301d7a62aa81e3f2cba62febeb446e2c1e3e0ef76f2c6",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "text_encoders/qwen3vl_32b_minimax_h3_nvfp4_awq.safetensors",
+      "comfy_folder": "text_encoders",
+      "profiles": [
+        "core"
+      ],
+      "note": "Native H3 text encoder (32B Qwen3-VL, nvfp4/awq)."
+    },
+    {
+      "name": "minimax_h3_audio_vae_fp32.safetensors",
+      "file": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "bytes": 605254808,
+      "sha256": "8e505d95dd1561d47abd43d4238fd40d9bb1ae9e147ed0a4cba778d76ae4db48",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_audio_vae_fp32.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "vae/minimax_h3_audio_vae_fp32.safetensors",
+      "comfy_folder": "vae",
+      "profiles": [
+        "core"
+      ],
+      "note": "Audio VAE."
+    },
+    {
+      "name": "minimax_h3_video_vae_int8_convrot.safetensors",
+      "file": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "bytes": 2811065184,
+      "sha256": "52a2c8c73583c86e4f41cdcce3a6ad0ea562987bc0bf3d60a0cef5f5c8e60c0e",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "vae/minimax_h3_video_vae_int8_convrot.safetensors",
+      "comfy_folder": "vae",
+      "profiles": [
+        "core"
+      ],
+      "note": "Video VAE (also encodes the control frames)."
+    },
+    {
+      "name": "minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "file": "clip_projections/minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "bytes": 635856276,
+      "sha256": "c48685af82813a268e3ab217516e7d5526323783fe33711bec2d2037fde283ae",
+      "source": "https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/qwen3.5/minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "repo": "Alissonerdx/TE-PK-Minimax-H3",
+      "revision": "main",
+      "path_in_repo": "qwen3.5/minimax_h3_32b_pk_lora_vision_qwen3.5_9b.safetensors",
+      "comfy_folder": "clip_projections",
+      "profiles": [
+        "encoder"
+      ],
+      "note": "Pre-calibrated Plato's Key, vision tower variant (recommended)."
+    },
+    {
+      "name": "minimax_h3_32b_pk_ridge_qwen3.5_9b.safetensors",
+      "file": "clip_projections/minimax_h3_32b_pk_ridge_qwen3.5_9b.safetensors",
+      "bytes": 83923972,
+      "sha256": "de45f4d045ea88eefa48f68f2332c0c356ea52f74eeca3b01eadb917aea37da3",
+      "source": "https://huggingface.co/Alissonerdx/TE-PK-Minimax-H3/resolve/main/qwen3.5/minimax_h3_32b_pk_ridge_qwen3.5_9b.safetensors",
+      "repo": "Alissonerdx/TE-PK-Minimax-H3",
+      "revision": "main",
+      "path_in_repo": "qwen3.5/minimax_h3_32b_pk_ridge_qwen3.5_9b.safetensors",
+      "comfy_folder": "clip_projections",
+      "profiles": [
+        "encoder"
+      ],
+      "note": "Zero-train Plato's Key (ridge) alternative for the A/B test."
+    },
+    {
+      "name": "qwen3.5_9b_int8_convrot.safetensors",
+      "file": "text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "bytes": 9748121532,
+      "sha256": "32e3787472f708fa5f83624acbf5ef23f7fc89c439e05065ea57cfe5a97f025a",
+      "source": "https://huggingface.co/Comfy-Org/Qwen3.5/resolve/main/text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "repo": "Comfy-Org/Qwen3.5",
+      "revision": "main",
+      "path_in_repo": "text_encoders/qwen3.5_9b_int8_convrot.safetensors",
+      "comfy_folder": "text_encoders",
+      "profiles": [
+        "encoder"
+      ],
+      "note": "Plato's Key donor encoder: Qwen 3.5 9B int8 convrot."
+    },
+    {
+      "name": "sdpose_wholebody_fp16.safetensors",
+      "file": "checkpoints/sdpose_wholebody_fp16.safetensors",
+      "bytes": 1916645792,
+      "sha256": "63d01f9a7494560693b24767f4469d59c9d3266b31ff0a253e74d1e611442721",
+      "source": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/checkpoints/sdpose_wholebody_fp16.safetensors",
+      "repo": "Comfy-Org/SDPose",
+      "revision": "main",
+      "path_in_repo": "checkpoints/sdpose_wholebody_fp16.safetensors",
+      "comfy_folder": "checkpoints",
+      "profiles": [
+        "pose"
+      ],
+      "note": "SDPose whole-body keypoint extractor (pose control)."
+    },
+    {
+      "name": "rt_detr_v4-x-hgnet_fp16.safetensors",
+      "file": "diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+      "bytes": 123968978,
+      "sha256": "581f9af9bbabb664d1891cbccd823308b176ecd409146f954dfa39af3bec2476",
+      "source": "https://huggingface.co/Comfy-Org/SDPose/resolve/main/diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+      "repo": "Comfy-Org/SDPose",
+      "revision": "main",
+      "path_in_repo": "diffusion_models/rt_detr_v4-x-hgnet_fp16.safetensors",
+      "comfy_folder": "diffusion_models",
+      "profiles": [
+        "pose"
+      ],
+      "note": "RT-DETR person detector used by the SDPose subgraph."
+    },
+    {
+      "name": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "file": "loras/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "bytes": 2192176240,
+      "sha256": "486ec7a69badeafadc12876c6a45321f83dcbfb55775dd4f222e04657a3a9a5c",
+      "source": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "repo": "Lakonik/pi-H3",
+      "revision": "main",
+      "path_in_repo": "pi_h3_1_5_2step_dwd_adapter_int8_convrot.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "speed"
+      ],
+      "note": "pi-H3 1.5: 2-step DWD adapter (audition path)."
+    },
+    {
+      "name": "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "file": "loras/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "bytes": 2192176240,
+      "sha256": "107f17aa1b6e4e228f0fdfd7620090546c6b23fdc6a90d515a33dcfff7b7f3a6",
+      "source": "https://huggingface.co/Lakonik/pi-H3/resolve/main/pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "repo": "Lakonik/pi-H3",
+      "revision": "main",
+      "path_in_repo": "pi_h3_1_5_4step_dwd_adapter_int8_convrot.safetensors",
+      "comfy_folder": "loras",
+      "profiles": [
+        "speed"
+      ],
+      "note": "pi-H3 1.5: 4-step DWD adapter (preferred quality path)."
+    },
+    {
+      "name": "minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "file": "model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "bytes": 4531220608,
+      "sha256": "890af58bb350f0c2f6c409b1c67ea8f4196654297d037769b72de1e6f504c612",
+      "source": "https://huggingface.co/Comfy-Org/MiniMax-H3/resolve/main/model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "repo": "Comfy-Org/MiniMax-H3",
+      "revision": "main",
+      "path_in_repo": "model_patches/minimax_h3_fun_controlnet_union_2.0_pruned_int8_convrot.safetensors",
+      "comfy_folder": "model_patches",
+      "profiles": [
+        "union2"
+      ],
+      "note": "Fun ControlNet Union 2.0: eight conditions, post-norm inpaint metadata."
+    }
+  ]
+}
