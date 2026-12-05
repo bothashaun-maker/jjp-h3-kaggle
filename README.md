@@ -23,9 +23,11 @@ Two notebooks, one order:
 4. **Canvas.** The canvases are installed into `ComfyUI/user/default/workflows/` and mirrored
    to `/kaggle/working/jjp-h3/canvases/`. The tunnel URL opens them in the browser.
 
-If a file is not attached, the runner **does not** download it: it prints which files are
-missing, which profile of the dataset builder produces each one, and continues, because every
-canvas needs only some of these files. Run the builder for anything missing
+If a file is not attached — or an attached copy fails its size or SHA-256 check — the runner
+downloads that file from its pinned source itself (verified resumable download), smallest first,
+after checking the session has room for it. Set `DOWNLOAD_MISSING = False` in the models cell to
+use only the attached Dataset. All 19 sources were checked anonymously reachable (HTTP 200,
+exact pinned sizes), so no Hugging Face token is needed.
 
 ## The two T4s share the workload
 

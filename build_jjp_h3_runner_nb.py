@@ -243,6 +243,9 @@ from jjp_common import GIB, sha256
 
 CATALOGUE = json.loads((RUNTIME/'assets.json').read_text(encoding='utf-8'))
 INPUT = Path('/kaggle/input')
+# Anything not in the Inputs is downloaded from its pinned source (all 19 files are public).
+# Set this to False to use only the attached Dataset.
+DOWNLOAD_MISSING = True
 
 print('attached inputs:', flush=True)
 if not INPUT.exists():
@@ -290,10 +293,36 @@ for asset in linked:
     print(f'  OK   {asset["comfy_folder"]}/{asset["name"]}', flush=True)
 if missing:
     print()
-    print(f'missing {len(missing)} file(s) - build them with jjp_h3_dataset.ipynb:', flush=True)
+    print(f'missing {len(missing)} file(s) from the attached Inputs:', flush=True)
     for asset in missing:
         profiles = ','.join(asset.get('profiles', []))
         print(f'  --   {asset["comfy_folder"]}/{asset["name"]}  ({profiles})  {asset["bytes"]/GIB:.2f} GiB', flush=True)
+    print()
+    total = sum(asset['bytes'] for asset in missing)
+    (COMFY/'models').mkdir(parents=True, exist_ok=True)
+    room = shutil.disk_usage(COMFY/'models').free
+    print(f'they total {total/GIB:.2f} GiB; this session has {room/GIB:.2f} GiB free in {COMFY}', flush=True)
+    if DOWNLOAD_MISSING and total <= room - 4 * GIB:
+        from jjp_common import transfer
+        print('downloading them now, smallest first (a Dataset is faster on the next run):', flush=True)
+        for asset in sorted(missing, key=lambda item: item['bytes']):
+            target = COMFY/'models'/asset['comfy_folder']/asset['name']
+            print(f'  getting {asset["name"]} ({asset["bytes"]/GIB:.2f} GiB)', flush=True)
+            try:
+                transfer(asset, target)
+                linked.append(asset)
+                print(f'  OK   {asset["comfy_folder"]}/{asset["name"]}', flush=True)
+            except Exception as error:
+                print(f'  FAILED {asset["name"]}: {type(error).__name__}: {error}', flush=True)
+        missing = [asset for asset in missing if asset not in linked]
+        print()
+        print(f'linked {len(linked)} of {len(CATALOGUE["assets"])} files after the downloads', flush=True)
+    elif DOWNLOAD_MISSING:
+        print(f'Not enough free space to fetch them here. Build {"jjp_h3_dataset"}.ipynb instead,', flush=True)
+        print('or set PROFILES to a smaller set in the dataset notebook and attach that Dataset.', flush=True)
+    else:
+        print('DOWNLOAD_MISSING is False: attach the Dataset built by jjp_h3_dataset.ipynb instead.', flush=True)
+if missing:
     print()
     print('The runner still starts: every canvas needs only some of these files.', flush=True)
 '''
