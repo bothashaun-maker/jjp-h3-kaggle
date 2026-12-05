@@ -23,8 +23,9 @@ Two notebooks, one order:
 4. **Canvas.** The canvases are installed into `ComfyUI/user/default/workflows/` and mirrored
    to `/kaggle/working/jjp-h3/canvases/`. The tunnel URL opens them in the browser.
 
-If the Dataset is not attached, the runner downloads the missing files itself into
-`/kaggle/working/jjp-h3/models-cache` (needs ~42 GB of scratch for the core profile).
+If a file is not attached, the runner **does not** download it: it prints which files are
+missing, which profile of the dataset builder produces each one, and continues, because every
+canvas needs only some of these files. Run the builder for anything missing
 
 ## The two T4s share the workload
 
