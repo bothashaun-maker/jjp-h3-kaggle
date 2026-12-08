@@ -4,7 +4,7 @@
 Generated from jjp_h3_runner.ipynb; do not edit by hand.
 
 Run it in a Kaggle notebook with:
-    !curl -sL https://raw.githubusercontent.com/bothashaun-maker/jjp-h3-kaggle/main/jjp_h3_bootstrap.py -o /kaggle/working/jjp.py
+    !curl -sL https://raw.githubusercontent.com/bothashaun-maker/jjp-h3-kaggle/main/H3-Kaggle/jjp_h3_bootstrap.py -o /kaggle/working/jjp.py
     !python /kaggle/working/jjp.py
 or paste the file into a single cell and run it.
 """
