@@ -23,7 +23,7 @@ Two notebooks, one order:
 4. **Canvas.** The canvases are installed into `ComfyUI/user/default/workflows/` and mirrored
    to `/kaggle/working/jjp-h3/canvases/`. The tunnel URL opens them in the browser.
 
-If a file is not attached — or an attached copy fails its size or SHA-256 check — the runner
+If a file is not attached, or an attached copy fails its size or SHA-256 check, the runner
 downloads that file from its pinned source itself (verified resumable download), smallest first,
 after checking the session has room for it. Set `DOWNLOAD_MISSING = False` in the models cell to
 use only the attached Dataset. All 19 sources were checked anonymously reachable (HTTP 200,
@@ -36,7 +36,7 @@ exact pinned sizes), so no Hugging Face token is needed.
 - worker A → `CUDA_VISIBLE_DEVICES=0`, port 8188, own `output/`, `input/`, `user/`, `temp/`
 - worker B → `CUDA_VISIBLE_DEVICES=1`, port 8189, own `output/`, `input/`, `user/`, `temp/`
 
-They are *not* a VRAM pool — each T4 gets its own model copy and its own 16 GB. The dispatcher
+They are *not* a VRAM pool. Each T4 gets its own model copy and its own 16 GB. The dispatcher
 picks the worker with the shorter queue (the server's own queue **plus** the jobs this
 dispatcher already sent), so shots land on both cards. Each worker gets its own Cloudflare
 quick tunnel so you can open both UIs.
@@ -64,7 +64,7 @@ Run `python validate_canvases.py` to check them yourself.
 | [ComfyUI-piflow](https://github.com/Lakonik/ComfyUI-piflow) | `f259c78d494b16536626617104383ec0d88c0960` | `pi-Flow Scheduler`, `pi-Flow Sampler`, `DWD Decode`, `ModelSamplingPiFlow`, `Load pi-Flow Model` |
 | [ComfyUI-H3-Text-Encoders](https://github.com/alisson-anjos/ComfyUI-H3-Text-Encoders) | `1a7a299df73b823d09d5430fa398bdd5dad85605` | Plato's Key loader (`models/clip_projections/`) |
 
-Each pack is fetched by **pinned commit**; if `git` is blocked the runner falls back to the
+Each pack is fetched by **pinned commit**. If `git` is blocked the runner falls back to the
 matching `codeload` tarball (tags, branches and commit ids are all tried). Every pack's own
 requirements are installed one package at a time so a single bad dependency is named instead of
 aborting the cell. The workers cell then asks each live ComfyUI for `/object_info` and reports
@@ -85,7 +85,7 @@ The builder takes profiles so you do not have to download the world:
 | `camera` | 4 | 3.40 GiB | camera-motion LoRA, 4-NFE LoRA, 360° orbit LoRA |
 
 `PROFILES = ['core', 'pose', 'camera', 'encoder', 'speed', 'union2']` in the dataset notebook
-selects what to ship. The full set is 84.16 GiB — inside Kaggle's 200 GB per-dataset limit.
+selects what to ship. The full set is 84.16 GiB, inside Kaggle's 200 GB per-dataset limit.
 
 Sources: `Comfy-Org/MiniMax-H3`, `Comfy-Org/SDPose`, `Comfy-Org/Qwen3.5`, `Lakonik/pi-H3`,
 `Alissonerdx/TE-PK-Minimax-H3`, `Jojocodex/minimax-h3-Camera-Motion-lora`,
@@ -98,29 +98,29 @@ Sources: `Comfy-Org/MiniMax-H3`, `Comfy-Org/SDPose`, `Comfy-Org/Qwen3.5`, `Lakon
 - reuses files you already attached as Inputs instead of downloading them again
 - downloads **one file at a time** into a temp dir, verifies the SHA-256, then moves it into place
 - writes `manifest.json` (asset → repo, revision, bytes, sha256) and uploads it with the weights
-- writes `dataset-upload.json` only after the Dataset is confirmed — a failed upload never leaves
+- writes `dataset-upload.json` only after the Dataset is confirmed. A failed upload never leaves
   a receipt that looks like success
-- creates a **private** Dataset; the URL is printed when it is done
+- creates a **private** Dataset. The URL is printed when it is done
 
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | `This Kaggle session has no outbound internet` | Kaggle's Internet toggle is off (the notebook editor defaults to off) | Accelerator → GPU T4 ×2 → **Internet: ON** → accept the terms (weekly quota) |
-| `Could not resolve host: github.com` | git/DNS blocked | the preflight names it; the tarball fallback covers blocked git |
+| `Could not resolve host: github.com` | git/DNS blocked | the preflight names it, and the tarball fallback covers blocked git |
 | `no outbound internet` before the models cell | same | fix the toggle, then re-run |
-| `No Cloudflare link yet: quick tunnels are rate limited from Kaggle (HTTP 429)` | Kaggle's shared IPs are rate-limited for quick tunnels | the cell retries with backoff and keeps a background loop running; ComfyUI stays up on `127.0.0.1:8188` |
-| `node type X does not exist` | a node pack failed to install | the workers cell prints the import failure from `comfyui.log`; the offending pack and its requirements are named |
-| `Download checksum mismatch` | a truncated download | delete that file from the cache and re-run the builder; it re-downloads only that file |
+| `No Cloudflare link yet: quick tunnels are rate limited from Kaggle (HTTP 429)` | Kaggle's shared IPs are rate-limited for quick tunnels | the cell retries with backoff and keeps a background loop running. ComfyUI stays up on `127.0.0.1:8188` |
+| `node type X does not exist` | a node pack failed to install | the workers cell prints the import failure from `comfyui.log`. The offending pack and its requirements are named |
+| `Download checksum mismatch` | a truncated download | delete that file from the cache and re-run the builder. It re-downloads only that file |
 
 ## Licences (from the plan)
 
 - **MiniMax H3** excludes the US, EU, UK and South Korea. South Africa is **not** excluded.
-  Commercial use is allowed; over **US$20M** annual revenue needs written authorisation, and
+  Commercial use is allowed. Over **US$20M** annual revenue needs written authorisation, and
   products must display "MiniMax H3".
 - **Plato's Key** (`encoder` profile) is optional — the core route uses the Qwen3-VL encoder.
 - **Movavi** is the edit/master step in the plan and has its own edition and watermark rules.
-- Model licences travel with the weights; the manifest records the source repo and revision for
+- Model licences travel with the weights. The manifest records the source repo and revision for
   every file so each one can be checked.
 
 ## Repository layout
@@ -137,5 +137,5 @@ validate_canvases.py        validates structure, links, node types, API conversi
 build_jjp_h3_*.py           the notebook generators
 ```
 
-Everything in this repository is generated by the scripts above; the notebooks are built from
+Everything in this repository is generated by the scripts above. The notebooks are built from
 them so the shipped files and the sources cannot drift.
